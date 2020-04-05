@@ -8,6 +8,6 @@
 メソッド：SetConsoleScreenBufferSize(HANDLE ハンドル,COORD バッファサイズ)
 * ウィンドウサイズ変更  
 メソッド：SetConsoleWindowInfo(HANDLE ハンドル,BOOL bAbsolute,CONST SMALL_RECT* ウィンドウサイズ)  
-> bAbsolute  
+> ※bAbsolute  
 > このパラメーターがTRUEの場合、座標はウィンドウの新しい左上隅と右下隅を指定します。  
 > もしそうであればFALSE、座標は、現在のウィンドウコーナー座標を基準にしています。  
