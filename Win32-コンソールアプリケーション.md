@@ -13,6 +13,7 @@
 > もしそうであればFALSE、座標は、現在のウィンドウコーナー座標を基準にしています。  
 
 * パレット書き込み処理  
+http://pinvoke.net/default.aspx/kernel32.SetConsoleScreenBufferInfoEx  
 メソッド：SetConsoleScreenBufferInfoEx(HANDLE ハンドル,PCONSOLE_SCREEN_BUFFER_INFOEX コンソールスクリーンバッファ情報)  
 >   
     // コンソール処理用変数
