@@ -12,6 +12,22 @@
 > このパラメーターがTRUEの場合、座標はウィンドウの新しい左上隅と右下隅を指定します。  
 > もしそうであればFALSE、座標は、現在のウィンドウコーナー座標を基準にしています。  
 
+* パレット書き込み処理  
+メソッド：SetConsoleScreenBufferInfoEx(HANDLE ハンドル,PCONSOLE_SCREEN_BUFFER_INFOEX コンソールスクリーンバッファ情報)  
+>   
+    // コンソール処理用変数
+    CONSOLE_SCREEN_BUFFER_INFOEX csbi;
+    csbi.cbSize = sizeof(CONSOLE_SCREEN_BUFFER_INFOEX);
+
+    // コンソール情報取得
+    ret = GetConsoleScreenBufferInfoEx(hCOut, &csbi);
+
+    // オリジナルパレット書き換え
+    memcpy(&csbi.ColorTable[0], cr, sizeof(COLORREF) * 16);
+
+    // オリジナルパレット設定
+    ret = SetConsoleScreenBufferInfoEx(hCOut, &csbi);`
+
 * 描画  
 **writeconsoleoutput**  
 writeconsoleoutput を使用してダブルバッファリングを処理実装したところ  
